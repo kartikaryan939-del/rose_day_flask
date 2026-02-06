@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Rose Day ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        .card {
+            position: relative;
+            width: 95%;
+            max-width: 420px;
+            padding: 40px 25px 90px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+            overflow: hidden;
+
+            /* background image variable */
+            --bg: none;
+        }
+
+        /* background image layer */
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: var(--bg);
+            background-size: cover;
+            background-position: center;
+            filter: blur(4px);
+            opacity: 0.45;
+            z-index: 0;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 { font-size: 30px; }
+        p { font-size: 18px; line-height: 1.6; }
+
+        button {
+            padding: 14px 30px;
+            font-size: 17px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #yes {
+            background: #ff0033;
+            color: white;
+        }
+
+        #no {
+            position: absolute;
+            background: white;
+            color: #ff0033;
+        }
+
+        .upload {
+            background: rgba(255,255,255,0.85);
+            color: #ff0033;
+            font-size: 14px;
+            padding: 8px 18px;
+        }
+
+        .hidden { display: none; }
+
+        .fall {
+            position: fixed;
+            top: -50px;
+            font-size: 28px;
+            animation: fall 6s linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card" id="main">
+    <div class="overlay"></div>
+
+    <div class="content">
+        <h1>🌹 Happy Rose Day 🌹</h1>
+        <p>Will you accept this rose from my heart? ❤️</p>
+
+        <button id="yes">Yes 💖</button>
+        <button id="no">No 😜</button>
+    </div>
+</div>
+
+<div class="card hidden" id="message">
+    <div class="overlay"></div>
+    <div class="content">
+        <h1>For You, My Love ❤️</h1>
+        <p>
+            A rose for every smile you give,<br>
+            A heart for every dream we live.<br>
+            With you my world feels bright and true,<br>
+            Happy Rose Day, my love 🌹❤️
+        </p>
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("main");
+    const message = document.getElementById("message");
+    const photoInput = document.getElementById("photoInput");
+
+    function moveNoButton() {
+        const maxX = card.clientWidth - noBtn.offsetWidth;
+        const maxY = card.clientHeight - noBtn.offsetHeight;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+    }
+
+    // move on hover + click
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("click", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+        card.classList.add("hidden");
+        message.classList.remove("hidden");
+        startLoveRain();
+    });
+
+    // set background image
+    photoInput.addEventListener("change", () => {
+        const file = photoInput.files[0];
+        if (!file) return;
+
+        const url = URL.createObjectURL(file);
+        card.style.setProperty("--bg", `url(${url})`);
+    });
+
+    function startLoveRain() {
+        setInterval(() => {
+            const item = document.createElement("div");
+            item.classList.add("fall");
+            item.innerHTML = Math.random() > 0.5 ? "🌹" : "❤️";
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(item);
+            setTimeout(() => item.remove(), 6000);
+        }, 250);
+    }
+</script>
+
+</body>
+</html>
+
+
